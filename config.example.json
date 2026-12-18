@@ -1,0 +1,14 @@
+{
+  "speaker": "Living Room",
+  "monitor": "",
+  "monitorDelayMs": 33,
+  "speakerDbPerStep": 0.57,
+  "laptopDbPerStep": 0.4,
+  "dipDb": -5.7,
+  "notify": true,
+  "playlists": {
+    "order": [],
+    "shuffle": ["Songs"],
+    "skip": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.gauraangmalik.musicandsound",
+  "Name": "Music and Sound",
+  "Version": "1.0.0.0",
+  "Author": "Gauraang Malik",
+  "Description": "Apple Music on your AirPlay speaker and your Mac, in step. A playlist key with covers, a Music knob for one level on both speakers, and a Sound knob for the Mac's volume.",
+  "URL": "https://github.com/GauraangMalikk/mac-music-and-sound",
+  "Category": "Music and Sound",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": { "Version": "20" },
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.6" },
+  "OS": [{ "Platform": "mac", "MinimumVersion": "14" }],
+  "ApplicationsToMonitor": { "mac": ["com.apple.Music"] },
+  "Actions": [
+    {
+      "UUID": "com.gauraangmalik.musicandsound.playlist",
+      "Name": "Playlist",
+      "Tooltip": "Tap: next Apple Music playlist. Hold: the previous one. Shows the playlist's cover.",
+      "Icon": "imgs/playlist",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "States": [{ "Image": "imgs/key", "ShowTitle": true, "TitleAlignment": "bottom", "FontSize": 10 }]
+    },
+    {
+      "UUID": "com.gauraangmalik.musicandsound.music",
+      "Name": "Music",
+      "Tooltip": "Turn: your music level, 2% per click. Push: play / pause. Tap the screen: move the music.",
+      "Icon": "imgs/music",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/sound.json",
+        "Icon": "imgs/sound-music",
+        "TriggerDescription": { "Rotate": "Music level", "Push": "Play / pause", "Touch": "Move the music" }
+      },
+      "States": [{ "Image": "imgs/sound-music" }]
+    },
+    {
+      "UUID": "com.gauraangmalik.musicandsound.sound",
+      "Name": "Sound",
+      "Tooltip": "Turn: the Mac's volume, 1% per click. Push: mute. Tap the screen: move the video, game or call.",
+      "Icon": "imgs/sound",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/sound.json",
+        "Icon": "imgs/sound-on",
+        "TriggerDescription": { "Rotate": "Mac volume", "Push": "Mute", "Touch": "Move the video or call" }
+      },
+      "States": [{ "Image": "imgs/sound-on" }]
+    }
+  ]
+}

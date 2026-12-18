@@ -1,0 +1,7 @@
+# Built on your Mac by install.sh; never committed
+*.app/
+plugin/*.sdPlugin/bin/volume
+plugin/*.sdPlugin/logs/
+# Your own settings live in ~/Library/Application Support/MusicAndSound, not here
+config.json
+.DS_Store

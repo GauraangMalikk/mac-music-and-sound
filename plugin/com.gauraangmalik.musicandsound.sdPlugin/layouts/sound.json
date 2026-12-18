@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "com.gauraangmalik.musicandsound.sound",
+  "items": [
+    { "key": "title", "type": "text", "rect": [16, 10, 136, 24], "alignment": "left", "font": { "size": 16, "weight": 600 } },
+    { "key": "icon", "type": "pixmap", "rect": [16, 36, 44, 44] },
+    { "key": "value", "type": "text", "rect": [76, 34, 108, 26], "alignment": "right", "font": { "size": 24, "weight": 600 } },
+    { "key": "indicator", "type": "bar", "rect": [76, 62, 108, 12], "value": 0, "subtype": 4, "border_w": 0, "bar_fill_c": "#FFF" },
+    { "key": "s1", "type": "text", "rect": [4, 80, 64, 18], "alignment": "center", "font": { "size": 13, "weight": 600 }, "color": "#4E535A", "text-overflow": "ellipsis" },
+    { "key": "s2", "type": "text", "rect": [68, 80, 64, 18], "alignment": "center", "font": { "size": 13, "weight": 600 }, "color": "#4E535A", "text-overflow": "ellipsis" },
+    { "key": "s3", "type": "text", "rect": [132, 80, 64, 18], "alignment": "center", "font": { "size": 13, "weight": 600 }, "color": "#4E535A", "text-overflow": "ellipsis" }
+  ]
+}

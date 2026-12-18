@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The plugin's icons. Render with tools/render-icons.sh (headless Chrome). Plain white glyphs, like Stream Deck's own. -->
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; }
+  body { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: -apple-system, "SF Pro Text", sans-serif; color: #fff; }
+  svg { display: block; }
+  .tile { width: 100%; height: 100%; background: #16181D; display: flex; align-items: center; justify-content: center; }
+  .label { font-weight: 600; }
+</style>
+<body>
+<script>
+const W = '#FFFFFF', ACCENT = '#FF5577';
+const g = {
+  note: `<path d="M38 72V26l40-9v46" fill="none" stroke="${W}" stroke-width="7" stroke-linejoin="round"/><ellipse cx="29" cy="73" rx="11" ry="8.5" fill="${W}"/><ellipse cx="69" cy="64" rx="11" ry="8.5" fill="${W}"/><path d="M38 34l40-9" stroke="${W}" stroke-width="9"/>`,
+  playlist: `<path d="M14 26h46M14 44h46M14 62h28" stroke="${W}" stroke-width="7" stroke-linecap="round"/><path d="M68 78V40l18-5" fill="none" stroke="${W}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="60" cy="79" rx="10" ry="8" fill="${W}"/>`,
+  speaker: `<path d="M16 40h14l20-16v52L30 60H16z" fill="${W}"/><path d="M62 38c6 7 6 17 0 24M72 29c11 12 11 30 0 42" fill="none" stroke="${W}" stroke-width="6.5" stroke-linecap="round"/>`,
+  both: `<path d="M6 42h11l15-13v42L17 58H6z" fill="${W}"/><path d="M52 70V36l30-7v34" fill="none" stroke="${W}" stroke-width="6" stroke-linejoin="round"/><ellipse cx="45" cy="71" rx="8.5" ry="6.5" fill="${W}"/><ellipse cx="75" cy="64" rx="8.5" ry="6.5" fill="${W}"/><path d="M52 42l30-7" stroke="${W}" stroke-width="7"/>`,
+};
+const [name, px] = location.hash.slice(1).split('-'), size = Number(px);
+document.body.style.width = document.body.style.height = `${size}px`; // drawn in the middle of a larger window, then cut out
+const svg = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100">${g[k]}</svg>`;
+if (name === 'plugin') document.body.innerHTML = `<div class="tile">${svg('both', size * 0.72).replace(/#FFFFFF/g, W)}</div><style>.tile svg path[stroke]{stroke:${ACCENT}} .tile svg ellipse{fill:${ACCENT}}</style>`;
+else if (name === 'key') document.body.innerHTML = `${svg('playlist', size * 0.5)}<div class="label" style="font-size:${size * 0.15}px;margin-top:${size * 0.04}px">Playlists</div>`;
+else document.body.innerHTML = svg({ category: 'both', playlist: 'playlist', music: 'note', sound: 'speaker' }[name], size);
+</script>
